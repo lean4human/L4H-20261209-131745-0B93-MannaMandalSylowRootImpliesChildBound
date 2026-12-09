@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The problem as printed permits K of order one. It has no prime divisors, so H1 and H2 are both vacuous and the implication is true in that case.",
+      "clause": "group-and-implication",
+      "conclusion": "Under those assumptions the conclusion is H2 for K, covering every prime divisor and every nontrivial cyclic subgroup of the corresponding Sylow subgroup.",
+      "definitions": "The group and finiteness instances give the finite group in the manuscript. Group.IsNilpotent and Odd (Nat.card K) encode the two stated restrictions.",
+      "dependencies": "The implication unfolds the two predicates in Target.lean. The paper supplies its mathematical meaning in §7.3 and gives the direction in the second question on p. 15.",
+      "hypotheses": "Finiteness is the paper’s standing convention on p. 3. Problem 7.10 adds nilpotence and odd order. The antecedent is the full H1 predicate for K.",
+      "nonvacuity": "An odd prime-order cyclic group is a finite odd nilpotent instance satisfying H1 with one root child. The fixed upstream example satisfies the same hypotheses and fails H2.",
+      "quantifiers": "The outer universal quantifier ranges over finite groups K. Each is considered under nilpotence and odd cardinality, with both Sylow conditions stated on the same K.",
+      "scope_and_credit": "Pallabi Manna and Santanu Mandal posed the implication in Problem 7.10, question two. TrureTuring contributors provide the subsequent formal refutation of that implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive because a subgroup contains the identity. When K is a nontrivial p-group, P equals K and the index is one.",
+      "clause": "sylow-index",
+      "conclusion": "The quotient in both H1 and H2 is m_p computed in the odd group K. The factor 2 in both bounds stays outside that quotient, as in §7.3.",
+      "definitions": "Nat.card K and Nat.card P are the two group orders. The order of P divides the order of K, so their natural-number quotient equals the subgroup index [K:P].",
+      "dependencies": "The identification of the quotient with [K:P] uses finite subgroup index and divisibility. The equivalence of the two ways of quantifying P uses uniqueness in finite nilpotent groups.",
+      "hypotheses": "Sylow subgroups exist for the specified primes in a finite group. In a finite nilpotent group the Sylow p-subgroup is unique, which reconciles the manuscript’s definite article with the universal binder.",
+      "nonvacuity": "For the registered witness of order 16,767, the Sylow orders 729 and 23 give indices 23 and 729, respectively. Both prime divisors are therefore tested.",
+      "quantifiers": "The same quantifier prefix in H1 and H2 selects every natural prime p dividing the order of K and then every Sylow p-subgroup of K.",
+      "scope_and_credit": "The definition m_p = |K|/|P| comes from Manna and Mandal, §7.3, p. 13. The paper introduces G = K × Z₂ to motivate the bounds and explicitly computes the denominator and numerator within K.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup has order one, which fails the cardinality predicate for prime p. It serves as the root whose order-p children are counted.",
+      "clause": "order-p-subgroups",
+      "conclusion": "The resulting count equals N_p(P), identified with c_P(1) in §7.3 by the description of the root neighbours in Lemma 2.11.",
+      "definitions": "The subtype condition Nat.card D = p measures subgroup order. Its outer Nat.card counts the selected subgroup objects, with one entry per subgroup.",
+      "dependencies": "The root interpretation uses the cyclic-subgroup tree for a finite p-group in Lemma 2.11. The Lean helper directly counts the equivalent cardinality subtype.",
+      "hypotheses": "P is finite because it is a subgroup of finite K. H1 supplies the prime condition for p. Every subgroup of order p is cyclic and covers the trivial subgroup.",
+      "nonvacuity": "For a prime divisor p of the order of K, its Sylow p-subgroup is nontrivial and contains a subgroup of order p. A cyclic group of order p gives the count one.",
+      "quantifiers": "The counted subtype ranges over every subgroup of the ambient group supplied to the helper. H1 supplies P as that group and p as the selected prime.",
+      "scope_and_credit": "The root interpretation and its identification with the order-p subgroup count belong to Manna and Mandal, Lemma 2.11 on p. 4 and §7.3 on p. 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order one the prime binder has no qualifying value. For a nontrivial p-group the right side is exactly two because the Sylow subgroup is all of K.",
+      "clause": "h1-root-bound",
+      "conclusion": "The root count is at most 2m_p, with equality allowed. This universal assertion appears as the premise of the second question’s implication.",
+      "definitions": "The left side is the order-p subgroup count in P. The right side is twice the index of P in K, with natural-number order and arithmetic.",
+      "dependencies": "H1 uses the order-p subgroup count and the subgroup index. Theorem 7.6 establishes its necessity for Hamiltonicity and the second question treats H1 as a premise.",
+      "hypotheses": "The prime and divisibility guards implement the paper’s selected primes. The target assumes this entire predicate after imposing finiteness, nilpotence and odd order.",
+      "nonvacuity": "The pinned witness satisfies the root inequalities at both of its prime divisors, with 40 ≤ 46 at p = 3 and 1 ≤ 1458 at p = 23.",
+      "quantifiers": "H1 is a single universal condition on K. Its bound must hold at each prime dividing the group order, for the Sylow p-subgroup associated with that prime.",
+      "scope_and_credit": "The root inequality is Manna and Mandal’s condition (H1) on p. 13. The 40 and 1 counts belong to the later TrureTuring witness cited in the registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coatom condition excludes D = C. A maximal cyclic C inside P has zero eligible overgroups. The helper also allows C to be the root, which H2 excludes.",
+      "clause": "maximal-cyclic-overgroups",
+      "conclusion": "The resulting cardinality is c_P(C). In a finite cyclic p-group D the maximal proper subgroup has index p, matching the equivalent description in the frozen README.",
+      "definitions": "IsCyclic D restricts D to cyclic subgroups and C ≤ D puts C inside D. IsCoatom (C.subgroupOf D) means the copy of C in D is proper and maximal among proper subgroups of D.",
+      "dependencies": "The correspondence uses the subgroup lattice of D and the unique maximal subgroup of a nontrivial cyclic p-group, as used in Lemma 2.11.",
+      "hypotheses": "When the helper is used in H2, C is a nontrivial cyclic subgroup of the finite p-group P. Every D in the subtype is therefore a finite cyclic p-group.",
+      "nonvacuity": "A cyclic group of order p² has its order-p subgroup as a maximal proper subgroup, giving an eligible D for a nontrivial C.",
+      "quantifiers": "For a fixed C, the counted subtype ranges over all subgroups D of the same ambient group. H2 instantiates that group with P.",
+      "scope_and_credit": "The child count comes from Manna and Mandal’s §7.3 and counts immediate overgroups in H(P), each as a single cyclic subgroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root is handled by H1. For allowed C, its order, its totient and the Sylow index are positive, so natural subtraction by one expresses the printed bound exactly.",
+      "clause": "h2-child-bound",
+      "conclusion": "The upper bound is 2 times the totient times the Sylow index, minus one after the multiplication. The pointwise inequalities together form H2.",
+      "definitions": "IsCyclic C expresses cyclicity, C ≠ ⊥ excludes the identity subgroup, and Nat.totient (Nat.card C) is Euler’s totient of the subgroup order.",
+      "dependencies": "The right side uses Euler’s totient and the same index as H1. The left side uses maximalChildCount, whose coatom condition encodes the cover relation.",
+      "hypotheses": "The target supplies H1 globally. Within H2 the local guards on p, P and C are precisely those under which the paper states the child inequality.",
+      "nonvacuity": "The pinned witness has a nontrivial cyclic subgroup of order 3 in the Sylow 3-subgroup. Its 108 children exceed the bound 2 × φ(3) × 23 − 1 = 91.",
+      "quantifiers": "After binding all prime divisors and their Sylow subgroups, H2 quantifies over every subgroup C of P satisfying cyclicity and nontriviality.",
+      "scope_and_credit": "Manna and Mandal state (H2) in §7.3. Their proof of Corollary 7.8(iii) gives the abelian Sylow calculation. The TrureTuring result refutes the unrestricted implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f13f58ce7deb7e53d61265d3fd0771a1ec6645940af680220636804bad04b443",
+  "repository": "lean4human/L4H-20261209-131745-0B93-MannaMandalSylowRootImpliesChildBound",
+  "reviewer_operation": "site-review-x-efF6_FVViA3VmUXE1KGC9mU8ToiUkp_KZq6rOib5M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses jointly cover the finite odd nilpotent group and the direction of implication, the Sylow quantifiers and index, both subgroup counts, the global root inequality, and the pointwise child inequality including cyclicity and the exclusion of the root. The manuscript anchors are exact excerpts from the frozen README and the corresponding Lean anchors occur in the frozen Target.lean. Their content agrees with the standing finiteness convention on printed p. 3, the definitions in §7.3 on p. 13 and the second question of Problem 7.10 on p. 15. The Hamiltonicity questions on either side have their own conclusions.",
+  "source_digest": "9676fd65dd3a04505dcfafbf8ff4f07d20b8fbb2ae3ab7e318b175e4fc1d8159",
+  "target_id": "proposition"
+}
