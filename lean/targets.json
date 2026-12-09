@@ -24,6 +24,30 @@
           "value": "这个蕴含关系刻画素数阶子群的计数能否控制非平凡循环子群在循环子群格中的局部分支。两个上界都是 K 与二阶循环群的直积的素指数元素图具有哈密顿圈的必要条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The prime range is empty at |K| = 1. H2 excludes the root and allows a leaf to have zero children. The positive index and totient ensure the natural subtraction expresses the integer bound.",
+        "correspondence": {
+          "conclusion": "H2 holds for every prime divisor of the order of K and every nontrivial cyclic C in its Sylow p-subgroup, with upper bound 2φ(|C|)m_p − 1.",
+          "correspondence": "The Lean subtype cardinalities encode the two counts. IsCoatom in Subgroup D encodes maximal proper containment in D. The universal predicate H1 precedes the universal predicate H2 in the outer implication.",
+          "definitions": "The order-p count ranges over subgroups of P. The child count ranges over cyclic subgroups D of P in which C is maximal proper. Each quotient of group orders is the Sylow index in K.",
+          "hypotheses": "K is finite, nilpotent and of odd order, and H1 holds at every prime divisor of its order. Finite nilpotence makes each Sylow p-subgroup unique.",
+          "reviewer": "site-review-x-efF6_FVViA3VmUXE1KGC9mU8ToiUkp_KZq6rOib5M",
+          "scope": "The frozen target covers the general implication in question two. Questions one and three separately concern joint sufficiency for Hamiltonicity and the implication from Hamiltonian path to Hamiltonian cycle.",
+          "source_statement": "Manna and Mandal, arXiv:2611.27642v1, printed p. 15, Problem 7.10, second question. “Does (H1) imply (H2), as it does for abelian Sylow subgroups (proof of Corollary 7.8(iii))?” Section 7.3 on p. 13 gives the two conditions and p. 3 states that all groups are finite."
+        },
+        "dependencies": "The source uses its standing finiteness convention, Lemma 2.11 and §7.3. Target.lean imports Mathlib definitions for nilpotence and cyclic subgroups. The subsequent disproof uses the separately pinned TrureTuring declaration.",
+        "domains": "The ambient objects are finite groups K and their Sylow subgroups. The counted objects are subgroups, and the prime, cardinality, index and totient values are natural numbers.",
+        "evidence": {
+          "audit_sha256": "6578d4ec28c68cd604132a7925486a3e92dc22eacf82c812091fa144de7c9b88",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f13f58ce7deb7e53d61265d3fd0771a1ec6645940af680220636804bad04b443"
+        },
+        "nonvacuity": "The antecedent holds for odd prime-order groups and for the pinned example of order 16,767. In that example both prime divisors satisfy H1 and an order-three cyclic subgroup violates H2.",
+        "preparer": "site-publication-bc4a725a7159826bcee40ec3cfc9fddbedb3ee36",
+        "reviewer": "site-review-x-efF6_FVViA3VmUXE1KGC9mU8ToiUkp_KZq6rOib5M",
+        "source_sha256": "9676fd65dd3a04505dcfafbf8ff4f07d20b8fbb2ae3ab7e318b175e4fc1d8159",
+        "target_digest": "f569c53d23d9377178a6caef5bd6b4d204884aa5b52f7c298c896480249db68a"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -35,7 +59,7 @@
         "revision": "bc4a725a7159826bcee40ec3cfc9fddbedb3ee36",
         "sha256": "9676fd65dd3a04505dcfafbf8ff4f07d20b8fbb2ae3ab7e318b175e4fc1d8159"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f569c53d23d9377178a6caef5bd6b4d204884aa5b52f7c298c896480249db68a"
     }
   }
