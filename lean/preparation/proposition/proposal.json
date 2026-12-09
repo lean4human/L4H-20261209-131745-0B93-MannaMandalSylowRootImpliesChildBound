@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(K\\) be a finite nilpotent group of odd order.",
+      "id": "group-and-implication",
+      "lean_fragment": "  ∀ (K : Type) [Group K] [Finite K],\n    Group.IsNilpotent K → Odd (Nat.card K) →\n      MannaMandalSylowBounds.H1 K → MannaMandalSylowBounds.H2 K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime \\(p\\) dividing \\(|K|\\), let \\(P\\) be its Sylow \\(p\\)-subgroup and put \\(m_p=|K|/|P|\\).",
+      "id": "sylow-index",
+      "lean_fragment": "  ∀ p : ℕ, p.Prime → p ∣ Nat.card K → ∀ P : Sylow p K,\n    MannaMandalSylowBounds.orderPSubgroupCount p P ≤ 2 * (Nat.card K / Nat.card P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(N_p(P)\\) for the number of subgroups of \\(P\\) of order \\(p\\).",
+      "id": "order-p-subgroups",
+      "lean_fragment": "noncomputable def MannaMandalSylowBounds.orderPSubgroupCount (p : ℕ)\n    (G : Type*) [Group G] : ℕ :=\n  Nat.card {D : Subgroup G // Nat.card D = p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that for every prime \\(p\\) dividing \\(|K|\\),\n\\[\nN_p(P)\\le 2m_p. \\qquad \\text{(H1)}\n\\]",
+      "id": "h1-root-bound",
+      "lean_fragment": "def MannaMandalSylowBounds.H1 (K : Type*) [Group K] [Finite K] : Prop :=\n  ∀ p : ℕ, p.Prime → p ∣ Nat.card K → ∀ P : Sylow p K,\n    MannaMandalSylowBounds.orderPSubgroupCount p P ≤ 2 * (Nat.card K / Nat.card P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each cyclic subgroup \\(C\\le P\\), write \\(c_P(C)\\) for the number of cyclic subgroups \\(D\\le P\\) in which \\(C\\) is a maximal proper subgroup.",
+      "id": "maximal-cyclic-overgroups",
+      "lean_fragment": "noncomputable def MannaMandalSylowBounds.maximalChildCount {G : Type*}\n    [Group G] (C : Subgroup G) : ℕ :=\n  Nat.card {D : Subgroup G // IsCyclic D ∧ C ≤ D ∧ IsCoatom (C.subgroupOf D)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must it follow that for every such prime and every nontrivial cyclic subgroup \\(C\\le P\\),\n\\[\nc_P(C)\\le 2\\varphi(|C|)m_p-1? \\qquad \\text{(H2)}\n\\]",
+      "id": "h2-child-bound",
+      "lean_fragment": "def MannaMandalSylowBounds.H2 (K : Type*) [Group K] [Finite K] : Prop :=\n  ∀ p : ℕ, p.Prime → p ∣ Nat.card K → ∀ P : Sylow p K,\n    ∀ C : Subgroup P, IsCyclic C → C ≠ ⊥ →\n      MannaMandalSylowBounds.maximalChildCount C ≤\n        2 * Nat.totient (Nat.card C) * (Nat.card K / Nat.card P) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc4a725a7159826bcee40ec3cfc9fddbedb3ee36",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the implication between the two global Sylow predicates on finite nilpotent groups of odd order. The registered TrureTuring declaration supplies a finite counterexample to this implication.",
+      "credit": "Pallabi Manna and Santanu Mandal posed Problem 7.10 and established necessity in Theorem 7.6 and the abelian Sylow calculation in the proof of Corollary 7.8(iii). The TrureTuring contributors formalized the later counterexample.",
+      "motivation": "Theorem 7.6 gives two necessary conditions for Hamiltonicity of the prime index elements graph of K × Z₂. The second question of Problem 7.10 asks whether counts at the Sylow roots already control the branching at all nontrivial cyclic subgroups.",
+      "statement": "Let \\(K\\) be a finite nilpotent group of odd order. For each prime \\(p\\) dividing \\(|K|\\), let \\(P\\) be its Sylow \\(p\\)-subgroup and put \\(m_p=|K|/|P|\\). Write \\(N_p(P)\\) for the number of subgroups of \\(P\\) of order \\(p\\). For each cyclic subgroup \\(C\\le P\\), write \\(c_P(C)\\) for the number of cyclic subgroups \\(D\\le P\\) in which \\(C\\) is a maximal proper subgroup.\n\nSuppose that for every prime \\(p\\) dividing \\(|K|\\),\n\\[\nN_p(P)\\le 2m_p. \\qquad \\text{(H1)}\n\\]\nMust it follow that for every such prime and every nontrivial cyclic subgroup \\(C\\le P\\),\n\\[\nc_P(C)\\le 2\\varphi(|C|)m_p-1? \\qquad \\text{(H2)}\n\\]",
+      "title": "Does the Sylow root bound imply the cyclic-subgroup bound? (Manna–Mandal, Problem 7.10)"
+    },
+    "zh": {
+      "contribution": "Lean 将原问写成有限奇数阶幂零群上两个全局 Sylow 条件之间的蕴含。登记的 TrureTuring 声明给出了该蕴含的有限群反例。",
+      "credit": "Pallabi Manna 和 Santanu Mandal 提出问题 7.10，在定理 7.6 中证明必要性，并在推论 7.8(iii) 的证明中给出阿贝尔情形的计数。后续反例由 TrureTuring 贡献者形式化。",
+      "motivation": "定理 7.6 给出 K 与二阶循环群的直积的素指数元素图具有哈密顿圈的两个必要条件。问题 7.10 第二问询问 Sylow 子群的根计数上界能否控制所有非平凡循环子群的分支。",
+      "statement": "设 \\(K\\) 是有限奇数阶幂零群。对每个整除 \\(|K|\\) 的素数 \\(p\\)，记 \\(P\\) 为 \\(K\\) 的 Sylow \\(p\\) 子群，令 \\(m_p=|K|/|P|\\)。记 \\(N_p(P)\\) 为 \\(P\\) 中 \\(p\\) 阶子群的个数。对每个循环子群 \\(C\\le P\\)，记 \\(c_P(C)\\) 为使 \\(C\\) 成为其极大真子群的循环子群 \\(D\\le P\\) 的个数。\n\n假设对每个整除 \\(|K|\\) 的素数 \\(p\\) 都有\n\\[\nN_p(P)\\le 2m_p. \\qquad \\text{(H1)}\n\\]\n那么对每个这样的 \\(p\\) 和 \\(P\\) 的每个非平凡循环子群 \\(C\\)，是否都有\n\\[\nc_P(C)\\le 2\\varphi(|C|)m_p-1? \\qquad \\text{(H2)}\n\\]",
+      "title": "Sylow 子群的根计数上界是否蕴含循环子群的上界？（Manna–Mandal，问题 7.10）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-131745-0B93-MannaMandalSylowRootImpliesChildBound",
+  "review_scope": {
+    "boundary_cases": "The prime range is empty at |K| = 1. H2 excludes the root and allows a leaf to have zero children. The positive index and totient ensure the natural subtraction expresses the integer bound.",
+    "correspondence": {
+      "conclusion": "H2 holds for every prime divisor of the order of K and every nontrivial cyclic C in its Sylow p-subgroup, with upper bound 2φ(|C|)m_p − 1.",
+      "correspondence": "The Lean subtype cardinalities encode the two counts. IsCoatom in Subgroup D encodes maximal proper containment in D. The universal predicate H1 precedes the universal predicate H2 in the outer implication.",
+      "definitions": "The order-p count ranges over subgroups of P. The child count ranges over cyclic subgroups D of P in which C is maximal proper. Each quotient of group orders is the Sylow index in K.",
+      "hypotheses": "K is finite, nilpotent and of odd order, and H1 holds at every prime divisor of its order. Finite nilpotence makes each Sylow p-subgroup unique.",
+      "reviewer": "site-review-x-efF6_FVViA3VmUXE1KGC9mU8ToiUkp_KZq6rOib5M",
+      "scope": "The frozen target covers the general implication in question two. Questions one and three separately concern joint sufficiency for Hamiltonicity and the implication from Hamiltonian path to Hamiltonian cycle.",
+      "source_statement": "Manna and Mandal, arXiv:2611.27642v1, printed p. 15, Problem 7.10, second question. “Does (H1) imply (H2), as it does for abelian Sylow subgroups (proof of Corollary 7.8(iii))?” Section 7.3 on p. 13 gives the two conditions and p. 3 states that all groups are finite."
+    },
+    "dependencies": "The source uses its standing finiteness convention, Lemma 2.11 and §7.3. Target.lean imports Mathlib definitions for nilpotence and cyclic subgroups. The subsequent disproof uses the separately pinned TrureTuring declaration.",
+    "domains": "The ambient objects are finite groups K and their Sylow subgroups. The counted objects are subgroups, and the prime, cardinality, index and totient values are natural numbers.",
+    "nonvacuity": "The antecedent holds for odd prime-order groups and for the pinned example of order 16,767. In that example both prime divisors satisfy H1 and an order-three cyclic subgroup violates H2.",
+    "preparer": "site-publication-bc4a725a7159826bcee40ec3cfc9fddbedb3ee36",
+    "reviewer": "site-review-x-efF6_FVViA3VmUXE1KGC9mU8ToiUkp_KZq6rOib5M",
+    "source_sha256": "9676fd65dd3a04505dcfafbf8ff4f07d20b8fbb2ae3ab7e318b175e4fc1d8159",
+    "target_digest": "f569c53d23d9377178a6caef5bd6b4d204884aa5b52f7c298c896480249db68a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal"
+    ],
+    "locator": "arXiv:2611.27642v1, Problem 7.10, second question (printed p. 15), using the bounds defined at the end of printed p. 13.",
+    "path": "README.md",
+    "prior_credit": "Manna and Mandal prove the two bounds as necessary conditions for Hamiltonicity in Theorem 7.6. The proof of Corollary 7.8(iii) derives the cyclic-subgroup bound from the root bound at an abelian Sylow subgroup. The TrureTuring contributors refute the general implication in MannaMandalSylowBoundsRefutation.result using a nilpotent group of order 16,767.",
+    "revision": "bc4a725a7159826bcee40ec3cfc9fddbedb3ee36",
+    "sha256": "9676fd65dd3a04505dcfafbf8ff4f07d20b8fbb2ae3ab7e318b175e4fc1d8159"
+  },
+  "source_digest": "9676fd65dd3a04505dcfafbf8ff4f07d20b8fbb2ae3ab7e318b175e4fc1d8159",
+  "sources": {
+    "README.md": {
+      "sha256": "9676fd65dd3a04505dcfafbf8ff4f07d20b8fbb2ae3ab7e318b175e4fc1d8159"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Nilpotent\nimport Mathlib.GroupTheory.SpecificGroups.Cyclic\n\n/-- The number of subgroups of order `p` in the given group. -/\nnoncomputable def MannaMandalSylowBounds.orderPSubgroupCount (p : ℕ)\n    (G : Type*) [Group G] : ℕ :=\n  Nat.card {D : Subgroup G // Nat.card D = p}\n\n/-- The number of cyclic overgroups in which `C` is a maximal subgroup. -/\nnoncomputable def MannaMandalSylowBounds.maximalChildCount {G : Type*}\n    [Group G] (C : Subgroup G) : ℕ :=\n  Nat.card {D : Subgroup G // IsCyclic D ∧ C ≤ D ∧ IsCoatom (C.subgroupOf D)}\n\ndef MannaMandalSylowBounds.H1 (K : Type*) [Group K] [Finite K] : Prop :=\n  ∀ p : ℕ, p.Prime → p ∣ Nat.card K → ∀ P : Sylow p K,\n    MannaMandalSylowBounds.orderPSubgroupCount p P ≤ 2 * (Nat.card K / Nat.card P)\n\ndef MannaMandalSylowBounds.H2 (K : Type*) [Group K] [Finite K] : Prop :=\n  ∀ p : ℕ, p.Prime → p ∣ Nat.card K → ∀ P : Sylow p K,\n    ∀ C : Subgroup P, IsCyclic C → C ≠ ⊥ →\n      MannaMandalSylowBounds.maximalChildCount C ≤\n        2 * Nat.totient (Nat.card C) * (Nat.card K / Nat.card P) - 1\n\n/-- Manna–Mandal, Problem 7.10, second question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Group K] [Finite K],\n    Group.IsNilpotent K → Odd (Nat.card K) →\n      MannaMandalSylowBounds.H1 K → MannaMandalSylowBounds.H2 K\n",
+    "state": "preparing",
+    "target_digest": "f569c53d23d9377178a6caef5bd6b4d204884aa5b52f7c298c896480249db68a"
+  },
+  "target_id": "proposition"
+}
