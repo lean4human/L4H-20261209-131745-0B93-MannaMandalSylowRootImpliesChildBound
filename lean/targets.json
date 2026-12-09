@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-131745-0B93-MannaMandalSylowRootImpliesChildBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(K\\) be a finite nilpotent group of odd order. For each prime \\(p\\) dividing \\(|K|\\), let \\(P\\) be its Sylow \\(p\\)-subgroup and put \\(m_p=|K|/|P|\\). Write \\(N_p(P)\\) for the number of subgroups of \\(P\\) of order \\(p\\). For each cyclic subgroup \\(C\\le P\\), write \\(c_P(C)\\) for the number of cyclic subgroups \\(D\\le P\\) in which \\(C\\) is a maximal proper subgroup.\n\nSuppose that for every prime \\(p\\) dividing \\(|K|\\),\n\\[\nN_p(P)\\le 2m_p. \\qquad \\text{(H1)}\n\\]\nMust it follow that for every such prime and every nontrivial cyclic subgroup \\(C\\le P\\),\n\\[\nc_P(C)\\le 2\\varphi(|C|)m_p-1? \\qquad \\text{(H2)}\n\\]",
+          "title": "Does the Sylow root bound imply the cyclic-subgroup bound? (Manna–Mandal, Problem 7.10)",
+          "value": "The implication asks whether the order-prime subgroup counts already control local branching at nontrivial cyclic subgroups. Both bounds are necessary for Hamiltonicity of the prime index elements graph of the product of K with a cyclic group of order two."
+        },
+        "zh": {
+          "statement": "设 \\(K\\) 是有限奇数阶幂零群。对每个整除 \\(|K|\\) 的素数 \\(p\\)，记 \\(P\\) 为 \\(K\\) 的 Sylow \\(p\\) 子群，令 \\(m_p=|K|/|P|\\)。记 \\(N_p(P)\\) 为 \\(P\\) 中 \\(p\\) 阶子群的个数。对每个循环子群 \\(C\\le P\\)，记 \\(c_P(C)\\) 为使 \\(C\\) 成为其极大真子群的循环子群 \\(D\\le P\\) 的个数。\n\n假设对每个整除 \\(|K|\\) 的素数 \\(p\\) 都有\n\\[\nN_p(P)\\le 2m_p. \\qquad \\text{(H1)}\n\\]\n那么对每个这样的 \\(p\\) 和 \\(P\\) 的每个非平凡循环子群 \\(C\\)，是否都有\n\\[\nc_P(C)\\le 2\\varphi(|C|)m_p-1? \\qquad \\text{(H2)}\n\\]",
+          "title": "Sylow 子群的根计数上界是否蕴含循环子群的上界？（Manna–Mandal，问题 7.10）",
+          "value": "这个蕴含关系刻画素数阶子群的计数能否控制非平凡循环子群在循环子群格中的局部分支。两个上界都是 K 与二阶循环群的直积的素指数元素图具有哈密顿圈的必要条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal"
+        ],
+        "locator": "arXiv:2611.27642v1, Problem 7.10, second question (printed p. 15), using the bounds defined at the end of printed p. 13.",
+        "path": "README.md",
+        "prior_credit": "Manna and Mandal prove the two bounds as necessary conditions for Hamiltonicity in Theorem 7.6. The proof of Corollary 7.8(iii) derives the cyclic-subgroup bound from the root bound at an abelian Sylow subgroup. The TrureTuring contributors refute the general implication in MannaMandalSylowBoundsRefutation.result using a nilpotent group of order 16,767.",
+        "revision": "bc4a725a7159826bcee40ec3cfc9fddbedb3ee36",
+        "sha256": "9676fd65dd3a04505dcfafbf8ff4f07d20b8fbb2ae3ab7e318b175e4fc1d8159"
+      },
+      "state": "preparing",
+      "target_digest": "f569c53d23d9377178a6caef5bd6b4d204884aa5b52f7c298c896480249db68a"
+    }
+  }
 }
